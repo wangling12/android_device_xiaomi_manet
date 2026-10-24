@@ -1,0 +1,5 @@
+# Qualcomm's display boot script resets this property to 0 on pineapple.
+# Its target-version assignment happens after that reset, so use it as the
+# deterministic restore trigger instead of depending on service-state timing.
+on property:vendor.display.target.version=4
+    setprop vendor.display.enable_fb_scaling 1

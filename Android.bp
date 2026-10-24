@@ -1,0 +1,36 @@
+//
+// Copyright (C) 2023 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+soong_namespace {
+    imports: [
+        "hardware/xiaomi",
+        "vendor/xiaomi/manet",
+    ],
+}
+
+cc_library_static {
+    name: "power_mode_ext",
+    defaults: ["android.hardware.power-ndk_shared"],
+    vendor: true,
+    srcs: ["power/power-mode.cpp"],
+}
+
+cc_library {
+    name: "libudfpshandler.manet",
+    stem: "libudfpshandler",
+    device_specific: true,
+    srcs: ["udfps/UdfpsHandler.cpp"],
+    shared_libs: [
+        "libbase",
+    ],
+    static_libs: [
+        "android.hardware.biometrics.fingerprint-V4-ndk",
+    ],
+    header_libs: [
+        "//hardware/xiaomi:xiaomifingerprint_headers",
+    ],
+    defaults: ["xiaomi_hardware_biometrics_config_default"],
+}

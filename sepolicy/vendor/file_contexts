@@ -1,0 +1,17 @@
+# Manet-specific MIUI Camera/Qigsaw libraries loaded in the app process.
+# Shared SNPE and Mialgo labels are defined by sm8650-common.
+/(vendor|odm)/lib(64)?/libSEGModel\.so u:object_r:same_process_hal_file:s0
+/(vendor|odm)/lib(64)?/libopencv_core_se\.so u:object_r:same_process_hal_file:s0
+/(vendor|odm)/lib(64)?/libopencv_imgproc_se\.so u:object_r:same_process_hal_file:s0
+/(vendor|odm)/lib(64)?/se_algo/libQnnHtp\.so u:object_r:same_process_hal_file:s0
+/(vendor|odm)/lib(64)?/se_algo/libQnnSystem\.so u:object_r:same_process_hal_file:s0
+/(vendor|odm)/lib(64)?/se_algo/libQnnHtpV75Stub\.so u:object_r:same_process_hal_file:s0
+/(vendor|odm)/lib(64)?/se_algo/libQnnHtpNetRunExtensions\.so u:object_r:same_process_hal_file:s0
+/(vendor|odm)/lib(64)?/libcamxexternalformatutils\.so u:object_r:same_process_hal_file:s0
+/(vendor)/lib(64)?/libmmi_jni\.so u:object_r:same_process_hal_file:s0
+/vendor/bin/mlipayd@1\.1 u:object_r:hal_mlipay_default_exec:s0
+/dev/camlog u:object_r:camlog_device:s0
+
+# Lineage high-touch polling service and the Goodix report-rate control.
+/vendor/bin/hw/vendor\.lineage\.touch-service\.xiaomi u:object_r:hal_lineage_touch_default_exec:s0
+/sys/devices/platform/goodix_ts\.0/switch_report_rate u:object_r:sysfs_touch_hostprocess:s0
