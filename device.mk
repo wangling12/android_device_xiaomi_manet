@@ -74,3 +74,28 @@ PRODUCT_PACKAGES += \
     SettingsProviderResManet \
     SystemUIResManet \
     WifiResManet
+
+# Lineage compat shims and VNDK34 prebuilts needed by the A16 blobs
+PRODUCT_PACKAGES += \
+    libui-v34 \
+    libprocessgroup_shim \
+    libcodec2_shim \
+    libtinyxml2-v34 \
+    libshim \
+    libbinder_shim.vendor \
+    libcamera_metadata_shim \
+    libhidlbase_shim
+
+# The blob for vendor.xiaomi.hardware.mediaeventgatherservice is packaged as
+# ...-V1-ndk_vendor.so (module name suffix added by extract_utils) while its
+# SONAME is ...-V1-ndk.so. libxlog.so -> audio.primary.pineapple.so resolve the
+# library by file name, so ship it under the SONAME name as well.
+PRODUCT_COPY_FILES += \
+    vendor/xiaomi/manet/proprietary/vendor/lib64/vendor.xiaomi.hardware.mediaeventgatherservice-V1-ndk_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.xiaomi.hardware.mediaeventgatherservice-V1-ndk.so
+
+# QCC syshal (vendor.xiaomi blob, A16) links against the unversioned
+# libprotobuf-cpp-full.so, but Android 17 ships protobuf as
+# libprotobuf-cpp-full-6.33.5.so and the soname-only name is gone.
+# Ship the Android 16 library alongside it so the HAL can resolve.
+PRODUCT_COPY_FILES += \
+    device/xiaomi/manet/prebuilt/system_ext/lib64/libprotobuf-cpp-full.so:$(TARGET_COPY_OUT_SYSTEM_EXT)/lib64/libprotobuf-cpp-full.so
