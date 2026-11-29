@@ -20,7 +20,6 @@ BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 9116319744
 
 # Double-tap-to-wake writes the Goodix driver's sysfs directly; keep the
 # implementation local so the shared common tree stays device-agnostic.
-TARGET_POWERHAL_MODE_EXT := $(DEVICE_PATH)/power/power-mode.cpp
 SOONG_CONFIG_NAMESPACES += qtipower
 SOONG_CONFIG_qtipower += mode_ext_lib
 SOONG_CONFIG_qtipower_mode_ext_lib := power_mode_ext

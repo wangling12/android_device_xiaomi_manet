@@ -19,3 +19,6 @@
 
 /vendor/bin/manet-mic-path\.sh    u:object_r:manet_audio_tune_exec:s0
 /vendor/bin/tinymix    u:object_r:manet_audio_tune_exec:s0
+
+# Double-tap-to-wake writes the Goodix driver's double_tap_enable node.
+/sys/devices/platform/goodix_ts\.0/double_tap_enable u:object_r:sysfs_touch_hostprocess:s0

@@ -1,2 +1,2 @@
-allow hal_power_default touchfeature_device:chr_file { ioctl open read write };
-allowxperm hal_power_default touchfeature_device:chr_file ioctl { 0x5400 0x5403 };
+# Double-tap-to-wake goes straight to the Goodix driver sysfs.
+allow hal_power_default sysfs_touch_hostprocess:file rw_file_perms;
