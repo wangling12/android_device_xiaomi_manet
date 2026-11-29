@@ -1,3 +1,21 @@
 # Perf HAL identifies the power optimization service before applying boosts.
 allow vendor_hal_perf_default vendor_hal_poweroptservice_qti:file r_file_perms;
 allow vendor_hal_perf_default vendor_thermal_data_file:dir r_dir_perms;
+
+# avc: vendor_hal_perf_default -> vendor_hal_poweroptservice_qti:dir search (/proc/<pid>)
+allow vendor_hal_perf_default vendor_hal_poweroptservice_qti:dir search;
+
+# avc: vendor_hal_perf_default -> self:capability net_admin (lmCoreThread)
+# AOSP hal_neverallows forbids net_admin for non-network HALs.
+dontaudit vendor_hal_perf_default self:capability net_admin;
+
+# avc: denied { read } for comm="PERFD-SERVER" name="available_frequencies" dev="sysfs"
+#      scontext=u:r:vendor_hal_perf_default:s0 tcontext=u:object_r:sysfs:s0 tclass=file
+#
+# The GPU bandwidth monitor is exposed as /sys/class/devfreq/kgsl-busmon/* and those
+# nodes carry the generic sysfs label in the kernel. This rule is what actually grants
+# access: it is versioned into sysfs_202604 by the policy build, and
+# plat_pub_versioned.cil maps that back onto the real label via
+#   (typeattributeset sysfs_202604 (sysfs))
+# so it matches the sysfs label the kernel applies to these files.
+allow vendor_hal_perf_default sysfs:file r_file_perms;
