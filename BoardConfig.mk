@@ -5,7 +5,10 @@
 #
 
 DEVICE_PATH := device/xiaomi/manet
-KERNEL_PATH := $(DEVICE_PATH)-kernel
+# Opt into the OSS kernel path so sm8650-common's BoardConfigCommon sets up
+# TARGET_KERNEL_SOURCE / TARGET_KERNEL_CONFIG / TARGET_KERNEL_EXT_MODULES.
+# Must be set before the common BoardConfig is included.
+TARGET_OPT_IN_OSS_KERNEL := true
 # Inherit from sm8650-common
 include device/xiaomi/sm8650-common/BoardConfigCommon.mk
 
@@ -15,8 +18,8 @@ BOARD_DTBOIMG_PARTITION_SIZE := 20971520
 BOARD_SUPER_PARTITION_SIZE := 9126805504
 BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 9116319744
 
-# Manet's touchscreen driver uses the newer xiaomi-touch ioctl payload. Keep
-# the implementation local so the shared common tree remains device-agnostic.
+# Double-tap-to-wake writes the Goodix driver's sysfs directly; keep the
+# implementation local so the shared common tree stays device-agnostic.
 TARGET_POWERHAL_MODE_EXT := $(DEVICE_PATH)/power/power-mode.cpp
 SOONG_CONFIG_NAMESPACES += qtipower
 SOONG_CONFIG_qtipower += mode_ext_lib
@@ -35,27 +38,32 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
 # Display density (matches the stock manet profile)
 TARGET_SCREEN_DENSITY := 560
 
-# Dtb/o
-BOARD_PREBUILT_DTBOIMAGE := $(KERNEL_PATH)/dtbo.img
-BOARD_PREBUILT_DTBIMAGE_DIR := $(KERNEL_PATH)/dtb
+# Dtb/o: both images are built from kernel/xiaomi/sm8650-devicetrees.
+#
+# BOARD_USES_QCOM_MERGE_DTBS_SCRIPT (set in sm8650-common) makes kernel.mk run
+# QCOM's merge_dtbs.py over every DTB produced by the kernel's dtbs target and
+# every DTBO under dts/vendor, keyed by qcom,msm-id and qcom,board-id, then
+# concatenate the results into dtb.img. That overlay pass is what supplies the
+# nodes a bare SoC base lacks: 47 qcom,gpu-pwrlevel entries, 10 iova-mem-map
+# nodes, the ipclite signals, audio/WSA and camera CSIPHY nodes, thermal cdevs.
+#
+# dtbo.img needs its own rule: kernel.mk's stock DTBO path depends on the merge
+# script having populated $(DTBS_OUT), which never happens when the base DTB
+# goes through merge_dtbs.py itself. dtbo.mk replaces that path and packs the
+# two source-built overlays directly.
+TARGET_NEEDS_DTBOIMAGE := true
+BOARD_CUSTOM_DTBOIMG_MK := device/xiaomi/manet/dtbo.mk
 
-TARGET_NO_KERNEL_OVERRIDE := true
-TARGET_KERNEL_SOURCE := $(KERNEL_PATH)/kernel-headers
-PRODUCT_COPY_FILES += \
-	$(KERNEL_PATH)/kernel:kernel
-
-# Kernel modules
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/vendor_ramdisk/modules.load))
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(KERNEL_PATH)/vendor_ramdisk/modules.blocklist
-
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/vendor_ramdisk/modules.load.recovery))
-
-BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/vendor_dlkm/modules.load))
-
-PRODUCT_COPY_FILES += \
-    $(call find-copy-subdir-files,*,$(KERNEL_PATH)/vendor_dlkm/,$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules) \
-    $(call find-copy-subdir-files,*,$(KERNEL_PATH)/vendor_ramdisk/,$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules) \
-    $(call find-copy-subdir-files,*,$(KERNEL_PATH)/system_dlkm/,$(TARGET_COPY_OUT_SYSTEM_DLKM)/lib/modules/6.1.138-android14-11-g0c3d559bcd85-ab14529422)
+# Kernel: the Image and the vendor modules are both built from source.
+# sm8650-common's BoardConfigCommon owns TARGET_KERNEL_SOURCE,
+# TARGET_KERNEL_CONFIG (gki_defconfig + vendor/pineapple_GKI.config +
+# vendor/xiaomi/sm8650_GKI.config + vendor/manet_GKI.config) and
+# TARGET_KERNEL_EXT_MODULES; the module load lists live in the root of
+# device/xiaomi/sm8650-common (modules.load.*, modules.blocklist).
+#
+# clang 17 enables stricter diagnostics (-Wdefault-const-init-*-unsafe,
+# -Wuninitialized-const-pointer) than this GKI tree satisfies.
+TARGET_KERNEL_ADDITIONAL_FLAGS := KCFLAGS=-Wno-error
 
 # OTA
 TARGET_OTA_ASSERT_DEVICE := manet
