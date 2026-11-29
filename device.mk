@@ -10,6 +10,7 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/display/spr_cfg_xiaomi_n11u_42_02_0a_cmd_mode_dsc_dsi_panel.xml:$(TARGET_COPY_OUT_VENDOR)/etc/spr_cfg_xiaomi_n11u_42_02_0a_cmd_mode_dsc_dsi_panel.xml \
     $(LOCAL_PATH)/configs/init/init.manet-display.rc:$(TARGET_COPY_OUT_ODM)/etc/init/init.manet-display.rc \
     $(LOCAL_PATH)/configs/init/init.manet-audio.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.manet-audio.rc \
+    $(LOCAL_PATH)/configs/init/init.manet-charging.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.manet-charging.rc \
     $(LOCAL_PATH)/configs/perf/commonresourceconfigs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/perf/commonresourceconfigs.xml \
     $(LOCAL_PATH)/prebuilt/lib64/libqti-perfd.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libqti-perfd.so \
     $(LOCAL_PATH)/configs/init/ueventd.manet.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.qcom.userdebug.rc

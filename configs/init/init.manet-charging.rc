@@ -1,0 +1,30 @@
+# The QTI charger firmware gates every charge-control write behind
+# /sys/class/qcom-battery/charge_control_en. While that gate reads 0 the driver's
+# battery_psy_set_charge_threshold() returns success without writing anything, so
+# nothing the HAL programs ever reaches the charger.
+#
+# Two separate problems have to be solved for the LineageHealth charging limit to
+# work at all:
+#   1. the gate above is closed after every boot, so it has to be opened, and
+#   2. the standard threshold attributes are owned by root:root 0644 while the HAL
+#      service runs as user "system", so its setChargingLimit() fails with EACCES
+#      and is reported upstream as EX_UNSUPPORTED_OPERATION.
+#
+# This runs at boot rather than post-fs-data: the power_supply class nodes only
+# appear once battery_chg has probed (init itself blocks ~2.3s waiting on
+# /sys/class/power_supply/usb/type). The waits keep the ordering explicit.
+#
+# The thresholds are seeded with "charge to full" so the device behaves normally
+# until LineageHealth programs its own target (default 80%, recharge margin 10).
+on boot
+    wait /sys/class/qcom-battery/charge_control_en 5
+    write /sys/class/qcom-battery/charge_control_en 1
+
+    wait /sys/class/power_supply/battery/charge_control_end_threshold 5
+    chown system system /sys/class/power_supply/battery/charge_control_start_threshold
+    chmod 0664 /sys/class/power_supply/battery/charge_control_start_threshold
+    chown system system /sys/class/power_supply/battery/charge_control_end_threshold
+    chmod 0664 /sys/class/power_supply/battery/charge_control_end_threshold
+
+    write /sys/class/power_supply/battery/charge_control_start_threshold 95
+    write /sys/class/power_supply/battery/charge_control_end_threshold 100
