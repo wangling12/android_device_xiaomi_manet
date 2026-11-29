@@ -167,6 +167,7 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .add_needed('libshim.so'),
     (
+        'vendor/etc/media_codecs.xml',
         'vendor/etc/media_codecs_pineapple.xml',
         'vendor/etc/media_codecs_pineapple_vendor.xml',
         'vendor/etc/media_codecs_pineapple_vendor_without_dvenc.xml',
@@ -225,6 +226,27 @@ module = ExtractUtilsModule(
     add_firmware_proprietary_file=True,
 )
 
+def _apply_libagm_patch():
+    """Re-apply the libagm.so capture fix after the blobs are extracted.
+
+    vendor/xiaomi/manet/proprietary/ is not tracked, so every run of this
+    script puts the stock libagm.so back. The A16 AGM blob then trips over the
+    zero channel map this device's tx_macro returns. See tools/patch_libagm.py
+    for what the two 4-byte patches do.
+    """
+    import subprocess
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[3]
+    script = Path(__file__).resolve().parent / 'tools' / 'patch_libagm.py'
+    blob = root / 'vendor' / 'xiaomi' / 'manet' / 'proprietary' / 'vendor' / 'lib64' / 'libagm.so'
+    if not blob.is_file():
+        print(f'skipping libagm patch: {blob} not found')
+        return
+    subprocess.run([str(script), '--input', str(blob)], check=True)
+
+
 if __name__ == '__main__':
     utils = ExtractUtils.device(module)
     utils.run()
+    _apply_libagm_patch()

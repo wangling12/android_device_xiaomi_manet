@@ -1,0 +1,4 @@
+type hal_audio_default_service, service_manager_type;
+
+# avc: hal_audio_default find vendor.xiaomi.hardware.mediaeventgatherservice.IMediaGather/default
+allow hal_audio_default hal_audio_default_service:service_manager find;

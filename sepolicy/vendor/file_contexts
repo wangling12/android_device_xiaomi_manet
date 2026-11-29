@@ -15,3 +15,7 @@
 # Lineage high-touch polling service and the Goodix report-rate control.
 /vendor/bin/hw/vendor\.lineage\.touch-service\.xiaomi u:object_r:hal_lineage_touch_default_exec:s0
 /sys/devices/platform/goodix_ts\.0/switch_report_rate u:object_r:sysfs_touch_hostprocess:s0
+# manet audio tuning helpers.
+
+/vendor/bin/manet-mic-path\.sh    u:object_r:manet_audio_tune_exec:s0
+/vendor/bin/tinymix    u:object_r:manet_audio_tune_exec:s0

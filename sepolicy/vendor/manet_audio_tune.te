@@ -1,0 +1,38 @@
+# Audio tuning helpers (tinymix preload + mic path script).
+# Both live in /vendor/bin and share the manet_audio_tune_exec type so that
+# init performs a real domain transition (AOSP forbids both init
+# execute_no_trans and entrypoint on system_file_type).
+type manet_audio_tune, domain;
+# AOSP-sanctioned exemption (system/sepolicy/public/attributes):
+# vendor domain needs to exec /system/bin/sh for the helper scripts.
+typeattribute manet_audio_tune vendor_executes_system_violators;
+type manet_audio_tune_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(manet_audio_tune)
+
+allow manet_audio_tune manet_audio_tune_exec:file { entrypoint execute execute_no_trans r_file_perms };
+allow manet_audio_tune vendor_file:file r_file_perms;
+
+# /dev/snd/controlC0 : chr_file access plus dir search (/dev/snd)
+allow manet_audio_tune audio_device:dir search;
+allow manet_audio_tune audio_device:chr_file rw_file_perms;
+# SNDRV_CTL_IOCTL_* all live in 0x5500..0x55ff. tinymix walks several in sequence
+# (0x5510 CARD_INFO, then 0x5511 ELEM_LIST, ...); whitelisting them one by one just
+# surfaces the next denial, so allow the whole control-ioctl range.
+allowxperm manet_audio_tune audio_device:chr_file ioctl { 0x5500-0x55ff };
+
+# init must be able to launch the transition target. execute_no_trans is
+# forbidden by init.te:836 and domain.te:1291; the domain_auto_trans from
+# init_daemon_domain() performs the transition with plain execute.
+allow init manet_audio_tune_exec:file execute;
+
+# avc: manet_audio_tune self:capability dac_override (tinymix opening /dev/snd)
+# Granting it is impossible: domain.te has
+#   neverallow ~dac_override_allowed self:global_capability_class_set dac_override;
+# and dac_override_allowed lists only core domains. Suppress the log.
+dontaudit manet_audio_tune self:capability dac_override;
+
+# avc: manet_audio_tune search /proc/asound
+allow manet_audio_tune proc_asound:dir search;
+# avc: manet_audio_tune read /proc/asound/card0/id (tinymix probes the card)
+allow manet_audio_tune proc_asound:file r_file_perms;

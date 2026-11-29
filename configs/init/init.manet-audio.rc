@@ -3,3 +3,40 @@
 on post-fs-data
     mkdir /data/vendor/audio/acdbdata 0770 media audio
     mkdir /data/vendor/audio/acdbdata/delta 0770 media audio
+
+# Keep the cs35l43 speaker amplifiers' DSP image loaded across audio graph
+# stops. The driver exposes "DSP1 Preloader" as a switchable supply
+# (SND_SOC_DAPM_SUPPLY_S in sound/soc/codecs/cs35l43.c) but nothing in the
+# audio HAL or the mixer_paths XML ever turns it on, so every stream start
+# re-downloaded cs35l43-dsp1-spk-prot.wmfw for both amplifiers, serially,
+# blocking the first HAL write for ~2.4 s ("AudioFlinger: write blocked for
+# 2352 msecs"). With preloading on, kernel logs "dsp preloaded = 1, dsp
+# running = 1" and a stream start costs only dsp_audio_ev (a few ms).
+service manet-amp-preload-t /vendor/bin/tinymix -D 0 "T DSP1 Preload Switch" 1
+    class late_start
+    user root
+    group audio
+    seclabel u:r:manet_audio_tune:s0
+    oneshot
+    disabled
+
+service manet-amp-preload-b /vendor/bin/tinymix -D 0 "B DSP1 Preload Switch" 1
+    class late_start
+    user root
+    group audio
+    seclabel u:r:manet_audio_tune:s0
+    oneshot
+    disabled
+
+service manet-mic-path /vendor/bin/manet-mic-path.sh
+    class late_start
+    user root
+    group audio
+    seclabel u:r:manet_audio_tune:s0
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start manet-amp-preload-t
+    start manet-amp-preload-b
+    start manet-mic-path

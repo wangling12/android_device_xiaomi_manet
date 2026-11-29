@@ -120,12 +120,12 @@
                 <name>PAL_STREAM_DEEP_BUFFER</name>
                 <ec_enable>0</ec_enable>
                 <custom-config key="dual-adc">
-                    <channels>4</channels>
+                    <channels>2</channels>
                     <snd_device_name>handset-stereo-dmic-ef</snd_device_name>
                     <bit_width>24</bit_width>
                 </custom-config>
                 <custom-config key="record-customized">
-                    <channels>4</channels>
+                    <channels>2</channels>
                     <snd_device_name>handset-stereo-dmic-ef</snd_device_name>
                     <bit_width>24</bit_width>
                 </custom-config>
@@ -228,12 +228,12 @@
             <usecase>
                 <name>PAL_STREAM_ULTRA_LOW_LATENCY</name>
                 <custom-config key="dual-adc">
-                    <channels>4</channels>
+                    <channels>2</channels>
                     <snd_device_name>handset-stereo-dmic-ef</snd_device_name>
                     <bit_width>24</bit_width>
                 </custom-config>
                 <custom-config key="record-customized">
-                    <channels>4</channels>
+                    <channels>2</channels>
                     <snd_device_name>handset-stereo-dmic-ef</snd_device_name>
                     <bit_width>24</bit_width>
                 </custom-config>
