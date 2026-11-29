@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2024 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- The package name must be exactly this: Aperture only reads its RRO
+     configuration from "org.lineageos.aperture.auto_generated_rro_product__"
+     and "..._vendor__" (see OverlaysRepository.kt). Any other name is
+     silently ignored and the lens selector falls back to a single lens. -->
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.lineageos.aperture.auto_generated_rro_product__">
+
+    <overlay
+        android:isStatic="true"
+        android:priority="801"
+        android:targetPackage="org.lineageos.aperture"/>
+</manifest>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2024 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- manet: three rear sensors are worth exposing, but not as one logical
+         camera. The provider groups them into logical cameras 0 (wide+ultra,
+         physicalIds [3,2]), 5/6 (all three, physicalIds [2,3,4]) and the
+         standalone ids 2 (wide), 3 (ultra) and 4 (tele). The three-lens logical
+         cameras SAT-switch to tele from 2x on, which makes close-up shots
+         impossible to focus, so keep them out and let the user pick the lens:
+           id 0 -> wide + ultra (SAT between ultra and wide only)
+           id 3 -> ultra, standalone, so 0.6x gets its own button
+           id 4 -> tele, selected explicitly
+         Drop 2 (a single-lens duplicate of camera 0's wide) and 5/6 (the
+         auto-switching three-lens logical cameras). -->
+    <bool name="config_enableAuxCameras">true</bool>
+    <bool name="config_ignoreLogicalAuxCameras">false</bool>
+    <string-array name="config_ignoredAuxCameraIds">
+        <item>2</item>
+        <item>5</item>
+        <item>6</item>
+    </string-array>
+
+    <!-- Intentionally empty. With no zoom presets Aperture renders one button
+         per available camera instead of zoom stops, which is what gives two
+         explicit entry points (wide/ultra at 1x, tele at ~3.9x) instead of a
+         single logical camera that silently swaps lenses while zooming. -->
+    <string-array name="config_logicalZoomRatios">
+    </string-array>
+</resources>

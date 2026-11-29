@@ -38,23 +38,24 @@ place before syncing.
   `UNKNOWN`: the stock `init.panel_info.sh` reads them from
   `/sys/class/touch/touch_dev`, which the Goodix driver does not provide.
 
-## Patches
+## Shared code
 
-This device tree ships patches for AOSP repositories under `patches/`. They are
-not applied automatically, so run `patches/apply_patches.sh` once after every
-`repo sync`:
+No AOSP repository is patched or modified by this tree. Everything the port
+needs is either configuration in this file's siblings or code that lives here.
 
-```bash
-./patches/apply_patches.sh
-```
+**Camera** is configuration only. `vendor.camera.aux.packagelist` (see
+`configs/properties/odm.prop`) plus the Aperture RRO under `overlays/` decide
+which lenses get their own button. The RRO drops cameras 2, 5 and 6 through
+`config_ignoredAuxCameraIds`, leaving three back-facing entry points: id 0
+(wide, SAT down to ultra), id 3 (ultra, 1.91 mm) and id 4 (tele, 7.10 mm).
+Aperture renders one button per camera because `config_logicalZoomRatios` is
+empty, and opens the first back-facing camera, which is id 0 with this list.
 
-The script is idempotent - already-applied patches are skipped. Current patches:
-
-- `0001-Aperture-prefer-logical-camera-with-most-physicals.patch`: adds
-  `physicalCameraIds` to Aperture's camera model and prefers the logical camera
-  with the most physical cameras, so the triple-camera variant backing the
-  tele lens is the one that opens (`packages/apps/Aperture`).
-
-Only Aperture is patched. The framework-side camera filtering is left alone:
-`vendor.camera.aux.packagelist` (see `configs/properties/odm.prop`) already
-controls which packages may open the auxiliary logical cameras.
+**The power HAL** keeps a permanent proximity subscriber alive so
+PowerManagerService does not read a value frozen from before the sensor stopped
+being sampled. The API for that lives in `libsensorndkbridge`, which
+`frameworks/hardware/interfaces` marks `proprietary`: it installs to
+`/vendor/lib64` but has no vendor variant, so a `vendor: true` module cannot link
+it. `power/power-mode.cpp` resolves the seven ASensor/ALooper entry points with
+`dlopen`/`dlsym` instead, and `common.mk` installs the library through
+`PRODUCT_PACKAGES` - nothing links it, so that AOSP tree is left alone too.

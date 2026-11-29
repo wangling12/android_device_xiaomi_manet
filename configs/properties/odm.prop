@@ -3,7 +3,10 @@ bluetooth.device.default_name=Redmi K70 Pro
 
 # Camera
 ro.hardware.camera=xiaomi
-vendor.camera.aux.packagelist=org.codeaurora.snapcam,com.android.camera,com.snapchat.android
+# LineageOS only exposes the extra logical cameras (the ones that carry the
+# tele lens) to packages listed here; the whitelist is capped at 92 bytes.
+# Aperture is the default camera app, so it has to be in the list.
+vendor.camera.aux.packagelist=org.codeaurora.snapcam,com.android.camera,com.snapchat.android,org.lineageos.aperture
 
 # Display
 ro.vendor.sensor.maxbrightness=2866
