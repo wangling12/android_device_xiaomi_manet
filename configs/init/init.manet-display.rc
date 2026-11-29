@@ -3,3 +3,36 @@
 # deterministic restore trigger instead of depending on service-state timing.
 on property:vendor.display.target.version=4
     setprop vendor.display.enable_fb_scaling 1
+
+# The stock 305 vendor tree ships these chown/chmod rules inside
+# vendor/etc/init/vendor.qti.hardware.display.composer-service.rc, but the
+# LineageOS-side composer rc drops them. Without them the composer HAL (running
+# as user "system") cannot open the Xiaomi display sysfs nodes and
+# HWPeripheralDRM::InitBrightnessThread() fails with EACCES, which leaves SDM's
+# colour manager half-initialised and crashes the composer process.
+on post-fs-data
+    # for primary panel
+    chown system system /sys/class/mi_display/disp-DSI-0/wp_info
+    chmod 0444 /sys/class/mi_display/disp-DSI-0/wp_info
+    chown system system /sys/class/mi_display/disp-DSI-0/brightness_clone
+    chmod 0664 /sys/class/mi_display/disp-DSI-0/brightness_clone
+    chown system system /sys/class/mi_display/disp-DSI-0/max_brightness_clone
+    chmod 0664 /sys/class/mi_display/disp-DSI-0/max_brightness_clone
+    # for secondary panel
+    chown system system /sys/class/mi_display/disp-DSI-1/wp_info
+    chmod 0444 /sys/class/mi_display/disp-DSI-1/wp_info
+    chown system system /sys/class/mi_display/disp-DSI-1/brightness_clone
+    chmod 0664 /sys/class/mi_display/disp-DSI-1/brightness_clone
+    chown system system /sys/class/mi_display/disp-DSI-1/max_brightness_clone
+    chmod 0664 /sys/class/mi_display/disp-DSI-1/max_brightness_clone
+    # display backlight sysfs nodes
+    chown system system /sys/class/backlight/panel0-backlight/brightness
+    chown system system /sys/class/backlight/panel0-backlight/max_brightness
+    chown system system /sys/class/backlight/panel2-backlight/brightness
+    chown system system /sys/class/backlight/panel2-backlight/max_brightness
+    chown system system /sys/class/backlight/panel3-backlight/brightness
+    chown system system /sys/class/backlight/panel3-backlight/max_brightness
+    chown system system /sys/class/backlight/DP1-backlight/brightness
+    chown system system /sys/class/backlight/DP1-backlight/max_brightness
+    chown system system /sys/class/backlight/DP2-backlight/brightness
+    chown system system /sys/class/backlight/DP2-backlight/max_brightness

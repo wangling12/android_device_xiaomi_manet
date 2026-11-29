@@ -1,1 +1,10 @@
 get_prop(vendor_hal_citsensorservice_xiaomi_default, vendor_qc_aon_prop)
+
+# avc: vendor_hal_citsensorservice_xiaomi_default -> property_socket:sock_file write
+allow vendor_hal_citsensorservice_xiaomi_default property_socket:sock_file write;
+
+# avc: vendor_hal_citsensorservice_xiaomi_default -> init:unix_stream_socket connectto
+allow vendor_hal_citsensorservice_xiaomi_default init:unix_stream_socket connectto;
+
+# avc: vendor_hal_citsensorservice_xiaomi_default set persist.vendor.sensors.used.framebuffer
+set_prop(vendor_hal_citsensorservice_xiaomi_default, vendor_usedframebuffer_prop)

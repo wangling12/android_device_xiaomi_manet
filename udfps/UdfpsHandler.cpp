@@ -25,7 +25,6 @@ constexpr int kCommandFodPressStatus = 1;
 constexpr int kParamFodPressed = 1;
 constexpr int kParamFodReleased = 0;
 
-constexpr char kFodStatusPath[] = "/sys/class/touch/touch_dev/fod_press_status";
 constexpr char kDispParamPath[] =
         "/sys/devices/virtual/mi_display/disp_feature/disp-DSI-0/disp_param";
 constexpr char kLocalHbmOn[] = "9 1";
@@ -55,7 +54,6 @@ bool isLocalHbmEnabled() {
 
 }  // namespace
 
-using ::aidl::android::hardware::biometrics::fingerprint::AcquiredInfo;
 
 class XiaomiManetUdfpsHandler : public UdfpsHandler {
   public:
@@ -92,11 +90,6 @@ class XiaomiManetUdfpsHandler : public UdfpsHandler {
         LOG(INFO) << __func__ << " result: " << result << " vendorCode: " << vendorCode;
         if (result != kFingerprintAcquiredVendor) {
             setFingerDown(false);
-            if (static_cast<AcquiredInfo>(result) == AcquiredInfo::GOOD) {
-                set(kFodStatusPath, 0);
-            }
-        } else if (vendorCode == 21 || vendorCode == 23) {
-            set(kFodStatusPath, 1);
         } else if (vendorCode == 44) {
             setFingerDown(false);
         }
@@ -105,7 +98,6 @@ class XiaomiManetUdfpsHandler : public UdfpsHandler {
     void cancel() override {
         LOG(INFO) << __func__;
         setFingerDown(false);
-        set(kFodStatusPath, 0);
     }
 
   private:

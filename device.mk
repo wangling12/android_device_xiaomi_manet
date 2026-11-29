@@ -43,8 +43,8 @@ PRODUCT_COPY_FILES += \
 # Fingerprint
 # /dev/goodix_fp is created 0600 root:root, but the Goodix HAL runs as user
 # "system" and crashes (null device, then SIGSEGV) when it cannot open the node.
-# The node permission is fixed via the shared ueventd rule in sm8650-common
-# (ueventd.qcom.rc), which applies when the driver probes the node late in boot.
+# ueventd.manet.rc sets it to 0660 system:system; init.xiaomi.rc from
+# sm8650-common widens it to 0666 for the mlipay HAL that also opens it.
 
 # Audio
 PRODUCT_COPY_FILES += \
