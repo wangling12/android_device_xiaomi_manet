@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2024 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- lineage-sdk ships config_proximityCheckOnWake=false, which makes
+         PowerManagerService treat proximity-gated wakeup as unsupported: the
+         "Prevent accidental wake-up" preference stays hidden and double-tap and
+         power-key wake never consult the proximity sensor, so a covered screen
+         still lights up.
+         Set it to true to make the preference available. It stays off by
+         default (config_proximityCheckOnWakeEnabledByDefault is already false
+         upstream), so turning it on remains the user's choice in Display
+         settings.
+
+         config_proximityCheckTimeout needs no override: lineage-sdk already
+         ships the upstream 250 ms, and the power HAL keeps the sensor
+         subscribed permanently so the first event lands well inside it. -->
+    <bool name="config_proximityCheckOnWake">true</bool>
+</resources>

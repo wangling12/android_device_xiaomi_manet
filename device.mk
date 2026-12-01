@@ -73,6 +73,7 @@ PRODUCT_SOONG_NAMESPACES += \
 PRODUCT_PACKAGES += \
     ApertureResManet \
     FrameworksResManet \
+    LineagePlatformResManet \
     NfcResManet \
     SecureElementResTarget \
     SettingsOverlayManet \
