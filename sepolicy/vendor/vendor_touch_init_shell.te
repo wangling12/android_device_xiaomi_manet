@@ -1,2 +1,13 @@
 # The stock touch initialization script invokes vendor toybox applets.
 allow vendor_touch_init_shell vendor_toolbox_exec:file execute_no_trans;
+
+# avc: vendor_touch_init_shell -> property_socket:sock_file write
+allow vendor_touch_init_shell property_socket:sock_file write;
+
+# avc: vendor_touch_init_shell -> init:unix_stream_socket connectto
+allow vendor_touch_init_shell init:unix_stream_socket connectto;
+
+# avc: vendor_touch_init_shell set vendor.panel.color and vendor.panel.touch_vendor.
+# Both are labeled vendor_fp_info_prop (vendor.panel.color is relabeled because
+# vendor_default_prop cannot be set by a non-init domain).
+set_prop(vendor_touch_init_shell, vendor_fp_info_prop)
