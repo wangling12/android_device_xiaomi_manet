@@ -99,6 +99,14 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     vendor/xiaomi/manet/proprietary/vendor/lib64/vendor.xiaomi.hardware.mediaeventgatherservice-V1-ndk_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.xiaomi.hardware.mediaeventgatherservice-V1-ndk.so
 
+# Thirteen vendor libraries link against the unversioned libtinyxml2.so SONAME.
+# The factory image resolves it from /system, which the vendor namespace cannot
+# see, so ship the library in /vendor under the name they ask for. It cannot be
+# a prebuilt module: external/tinyxml2 already owns the libtinyxml2 module name
+# and Soong rejects a vendor prebuilt with the same name.
+PRODUCT_COPY_FILES += \
+    vendor/xiaomi/manet/proprietary/vendor/lib64/libtinyxml2.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libtinyxml2.so
+
 # QCC syshal (vendor.xiaomi blob, A16) links against the unversioned
 # libprotobuf-cpp-full.so, but Android 17 ships protobuf as
 # libprotobuf-cpp-full-6.33.5.so and the soname-only name is gone.

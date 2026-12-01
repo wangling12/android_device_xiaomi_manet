@@ -16,6 +16,8 @@ cc_library_static {
     defaults: ["android.hardware.power-ndk_shared"],
     vendor: true,
     srcs: ["power/power-mode.cpp"],
+    header_libs: ["libandroid_sensor_headers"],
+    shared_libs: ["libdl"],
 }
 
 cc_library {
