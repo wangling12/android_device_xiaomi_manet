@@ -47,7 +47,6 @@ vendor/lib64/libvmmem.so
 vendor/lib64/hw/com.dsi.ant@1.0-impl.so
 
 # AGM
-vendor/lib64/libagm.so;DISABLE_CHECKELF
 
 # Audio
 odm/etc/audio/silent-3sec.wav
@@ -62,7 +61,6 @@ vendor/etc/models/acd/event.eai
 vendor/etc/models/acd/music.eai
 vendor/etc/models/acd/speech.eai
 vendor/etc/init/vendor.qti.audio-adsprpc-service.rc
-vendor/lib64/hw/audio.primary.pineapple.so;DISABLE_CHECKELF
 vendor/lib64/hw/android.hardware.soundtrigger@2.3-impl.so
 vendor/lib64/hw/gyro_fusion_interface.so:vendor/lib64/gyro_fusion_interface.so
 vendor/lib64/libagmmixer.so
@@ -76,7 +74,6 @@ vendor/lib64/libcapiv2svacnnvendor.so
 vendor/lib64/libcapiv2svarnnvendor.so
 vendor/lib64/libcapiv2udk7vendor.so
 vendor/lib64/libcapiv2uvvendor.so
-vendor/lib64/libkaraokepal.so
 vendor/lib64/libmcs.so
 vendor/lib64/libmis6.so
 vendor/lib64/libmisight.so
@@ -92,7 +89,6 @@ vendor/lib64/libresampler.so
 vendor/lib64/libtensorflowlite_c.so:vendor/lib64/libtensorflowlite_c_vendor.so;FIX_SONAME
 vendor/lib64/libultrasound_notify.so
 vendor/lib64/libxlog.so
-vendor/lib64/vendor.qti.hardware.pal@1.0-impl.so
 vendor/lib64/vendor.qti.voiceprint@1.0.so
 
 # Audio (Config)
@@ -1946,8 +1942,6 @@ vendor/lib64/rfs/dsp/libvpt_action_recognition.so
 vendor/lib64/rfs/dsp/libworker_pool.so
 
 # Audio HAL
-vendor/lib64/libar-pal.so
-vendor/lib64/liblx-osal.so:vendor/lib64/liblx-osal-manet.so
 
 # Audio firmware
 odm/firmware/B-cs35l43-delta-movie-spk-prot.bin

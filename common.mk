@@ -111,6 +111,39 @@ PRODUCT_PACKAGES += \
 
 AUDIO_HAL_DIR := hardware/qcom-caf/sm8650/audio/primary-hal
 
+# The AGM/PAL/GPR/GSL stack and the primary HAL are built from source in
+# hardware/qcom-caf/sm8650/audio. TARGET_BOARD_PLATFORM is pineapple, so
+# audio.primary.%s resolves to audio.primary.pineapple - the same module name
+# and install path as the blob it replaces. libaudioroute comes from
+# system/media/audio_route (vendor_available), so PAL gets a real
+# audio_route_init() instead of the stub that forced its no-AudioRoute path.
+PRODUCT_PACKAGES += \
+    libagm \
+    libagmclient \
+    libagm_pcm_plugin \
+    libagm_mixer_plugin \
+    libagm_compress_plugin \
+    vendor.qti.hardware.AGMIPC@1.0-impl \
+    libar-pal \
+    libpalclient \
+    libar-gpr \
+    libar-gsl \
+    libar-acdb \
+    libats \
+    liblx-osal \
+    liblx-ar_util \
+    libaudiochargerlistener \
+    libPeripheralStateUtils \
+    libvui_intf \
+    vendor.qti.hardware.pal@1.0-impl \
+    audio.primary.pineapple
+
+PRODUCT_SOONG_NAMESPACES += \
+    hardware/qcom-caf/sm8650/audio/agm \
+    hardware/qcom-caf/sm8650/audio/graphservices \
+    hardware/qcom-caf/sm8650/audio/pal \
+    hardware/qcom-caf/sm8650/audio/primary-hal
+
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/bluetooth_qti_hearing_aid_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_qti_hearing_aid_audio_policy_configuration.xml
 
