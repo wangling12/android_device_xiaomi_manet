@@ -18,6 +18,14 @@ BOARD_DTBOIMG_PARTITION_SIZE := 20971520
 BOARD_SUPER_PARTITION_SIZE := 9126805504
 BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 9116319744
 
+# sm8650-common sizes product as "tree size x1.1 + 1.19G OTA reserve" and
+# leaves the slack inside super unassigned. Full GApps do not fit the
+# resulting 1.6G, so pin the partition instead: super has ~2.4G headroom
+# and 3G still leaves ~1G for Virtual A/B snapshots. config.mk rejects a
+# pinned size next to a reserved size, so drop the latter explicitly.
+BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE :=
+BOARD_PRODUCTIMAGE_PARTITION_SIZE := 3221225472
+
 # Double-tap-to-wake writes the Goodix driver's sysfs directly; keep the
 # implementation local so the shared common tree stays device-agnostic.
 SOONG_CONFIG_NAMESPACES += qtipower
