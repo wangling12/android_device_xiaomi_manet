@@ -1,3 +1,5 @@
 # The Goodix FOD HAL switches its capture thread to SCHED_FIFO while the
 # local-HBM illumination window is active.
 allow hal_fingerprint_default self:capability sys_nice;
+
+allow hal_fingerprint_default vendor_displayfeature_device:chr_file rw_file_perms;
