@@ -1,0 +1,2 @@
+# Allow ims_rtp_daemon to call the IMS VT service.
+hal_client_domain(vendor_hal_imsrtp, vendor_hal_imsvthal)
