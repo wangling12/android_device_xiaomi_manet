@@ -12,7 +12,7 @@ from extract_utils.fixups_blob import (
 from extract_utils.fixups_lib import (
     lib_fixup_remove,
     lib_fixup_remove_arch_suffix,
-    lib_fixups,
+    lib_fixup_remove_proto_version_suffix,
     lib_fixups_user_type,
     libs_clang_rt_ubsan,
 )
@@ -24,6 +24,7 @@ from extract_utils.main import (
 namespace_imports = [
     'device/xiaomi/manet',
     'device/xiaomi/sm8650-common',
+    'vendor/xiaomi/sm8650-common',
     'hardware/qcom-caf/wlan',
     'hardware/qcom-caf/sm8650',
     'hardware/xiaomi',
@@ -51,6 +52,9 @@ lib_fixups: lib_fixups_user_type = {
     # UBSan-instrumented blobs link against the arch-specific clang runtime,
     # while the Soong module is called libclang_rt.ubsan_standalone
     libs_clang_rt_ubsan: lib_fixup_remove_arch_suffix,
+    # OS4 blobs link the versioned protobuf soname,
+    # while the Soong module is libprotobuf-cpp-full
+    'libprotobuf-cpp-full-6.33.5': lib_fixup_remove_proto_version_suffix,
     (
         'android.hardware.graphics.composer3-V1-ndk',
         'android.hardware.graphics.allocator-V1-ndk',

@@ -12,7 +12,7 @@
 # Why the patches exist:
 #   AGM derives the capture channel map from the kernel.  This device's
 #   lpass_cdc_tx_macro does not implement get_channel_map, so the kernel always
-#   returns a zero channel count and the A16 AGM blob trips over it twice:
+#   returns a zero channel count and the A16/A17 AGM blob trips over it twice:
 #
 #     0x21EE4  b.hs 0x22724 -> b 0x22724
 #              (02 42 00 54 -> 10 02 00 14)  skip the chmap[0] < channels check
@@ -24,8 +24,8 @@
 #   If a future usecase enables a different DEC combination, this fixed mask
 #   will be wrong for it.
 #
-# Patched file: 221,840 bytes, sha256
-#   6a72064345cd8f2b55264d5e6ebdd5092f324ee1416c7269e39e8c1b1b73c14d
+# Patched file: 217,744 bytes, sha256
+#   901d5f190314f1dc3958930fec066a47c0ef939254e241539ab2bace7cf3e1d6
 #
 # Usage:
 #   python3 device/xiaomi/manet/tools/patch_libagm.py [--input PATH] [--check]
@@ -38,8 +38,8 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
-EXPECTED_SIZE = 221840
-EXPECTED_SHA256 = '6a72064345cd8f2b55264d5e6ebdd5092f324ee1416c7269e39e8c1b1b73c14d'
+EXPECTED_SIZE = 217744
+EXPECTED_SHA256 = '901d5f190314f1dc3958930fec066a47c0ef939254e241539ab2bace7cf3e1d6'
 
 # This script lives at <repo>/device/xiaomi/manet/tools/patch_libagm.py.
 # Ascending from the tools directory: tools -> manet -> xiaomi -> device -> repo.
@@ -57,13 +57,13 @@ class Patch:
 
 PATCHES = (
     Patch(
-        offset=0x21EE4,
+        offset=0x20EE4,
         pristine=bytes.fromhex('02 42 00 54'),
         patched=bytes.fromhex('10 02 00 14'),
         what='skip chmap[0] < channels check (b.hs -> b)',
     ),
     Patch(
-        offset=0x2274C,
+        offset=0x2174C,
         pristine=bytes.fromhex('67 07 40 B9'),
         patched=bytes.fromhex('87 04 80 52'),
         what='active_channels_mask = 0x24, i.e. DEC2|DEC5 (ldr -> movz)',
