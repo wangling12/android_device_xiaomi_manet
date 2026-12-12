@@ -19,6 +19,15 @@ PRODUCT_COPY_FILES += \
 # fragment; all Manet blobs are generated under vendor/xiaomi/manet.
 $(call inherit-product, device/xiaomi/manet/common.mk)
 
+# gyro_fusion_interface is built from the vendor blob's own soong namespace,
+# which PRODUCT_PACKAGES cannot see.  Adding that whole blob namespace to
+# PRODUCT_SOONG_NAMESPACES is not an option either: it collides (soong "prefer"
+# conflict) with the same-named CAF prebuilt already in the LOS source tree.
+# So just copy the .so into /vendor/lib64/hw.  audio.primary.pineapple.so
+# depends on it; without it the primary audio HAL fails to dlopen (-19) and
+# AudioPolicyManager ends up with no output devices at all.
+PRODUCT_COPY_FILES += vendor/xiaomi/sm8650-common/proprietary/vendor/lib64/hw/gyro_fusion_interface.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/gyro_fusion_interface.so
+
 # Fingerprint
 # The Goodix HAL uses Xiaomi's extended v2 fingerprint_device_t ABI.
 $(call soong_config_set,XIAOMI_BIOMETRICS_FINGERPRINT,IMPL_VER,V2)
