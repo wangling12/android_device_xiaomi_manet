@@ -1,10 +1,11 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are from Redmi K70 Pro manet (OS3.0.305.0.WNMCNXM)
+## are from Redmi K70 Pro manet (OS4.0.2.0.XNMCNXM)
+## (vendor build 2026-12-03, ro.vendor.build.security_patch 2026-11-01).
 ##
-## Note: this tree was forked from the upstream shennong (Xiaomi 14) tree, so the
-## header above used to name the upstream device. The blobs here were all
-## extracted from manet (Redmi K70 Pro) 305, which also matches
-## proprietary-firmware.txt.
+## Both proprietary-files.txt and proprietary-firmware.txt track OS4.0.2.0.XNMCNXM.
+## The radio firmware matches OS4.0.2.0.XNMCNXM.
+## The tree was forked from the upstream shennong (Xiaomi 14) tree, hence the
+## leftover shennong references further down.
 
 # ACDB
 vendor/etc/acdbdata/ffv_models/ffv__5.0.1_0.1__3.0.0_0.0__eai_2.10_enpu3.pmd
@@ -64,7 +65,6 @@ vendor/etc/models/acd/speech.eai
 vendor/etc/init/vendor.qti.audio-adsprpc-service.rc
 vendor/lib64/hw/audio.primary.pineapple.so;DISABLE_CHECKELF
 vendor/lib64/hw/android.hardware.soundtrigger@2.3-impl.so
-vendor/lib64/hw/gyro_fusion_interface.so:vendor/lib64/gyro_fusion_interface.so
 vendor/lib64/libagmmixer.so
 vendor/lib64/libVoiceSdk.so
 vendor/lib64/lib_misound_asc.so
@@ -701,8 +701,6 @@ vendor/lib64/libmm-hdcpmgr.so
 # com.android.hotwordenrollment.common.util.{xml,jar} are generic AOSP files.
 # They exist in both the 305 and 306 packages with identical sha256, so they are
 # unrelated to shennong (the upstream tree this one was forked from).
-system_ext/etc/permissions/com.android.hotwordenrollment.common.util.xml
-system_ext/framework/com.android.hotwordenrollment.common.util.jar
 
 # Graphics
 vendor/app/com.qualcomm.qti.gpudrivers.pineapple.api34/com.qualcomm.qti.gpudrivers.pineapple.api34.apk
@@ -772,12 +770,19 @@ system_ext/lib64/lib-imsvt.so
 system_ext/lib64/lib-imsvtextutils.so
 system_ext/lib64/lib-imsvtutils.so
 system_ext/lib64/libdiag_system.so
-system_ext/lib64/libimscamera_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimscamera_jni.so
 system_ext/lib64/libimsmedia_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimsmedia_jni.so
 system_ext/lib64/vendor.qti.ims.datachannelservice-V1-ndk.so
 system_ext/lib64/vendor.qti.ImsRtpService-V1-ndk.so
+system_ext/bin/imsvtdaemon
+system_ext/etc/init/imsvtdaemon.rc
+system_ext/etc/seccomp_policy/imsvtdaemon.policy
+system_ext/framework/vendor.qti.ImsVtService-java.jar
+system_ext/lib64/vendor.qti.ImsVtService-ndk.so
 system_ext/lib64/vendor.qti.imsrtpservice@3.0.so
 system_ext/lib64/vendor.qti.imsrtpservice@3.1.so
+# OS4 QtiTelephony loads SurfaceUtil_jni from system_ext (305 shipped no such lib)
+system_ext/lib/libSurfaceUtil_jni.so
+system_ext/lib64/libSurfaceUtil_jni.so
 system_ext/priv-app/ims/ims.apk;REQUIRED=QtiTelephonyCompat
 vendor/bin/ims-dataservice-daemon
 vendor/bin/ims_rtp_daemon
@@ -890,7 +895,6 @@ vendor/lib64/vendor.qti.hardware.ListenSoundModel@1.0.so
 
 # Media
 system_ext/lib64/libmmosal.so
-system_ext/lib64/libmmparser_lite.so
 vendor/bin/init.qti.media.sh
 vendor/bin/hw/vendor.dolby.media.c2@1.0-service
 vendor/bin/hw/vendor.qti.media.c2@1.0-service
@@ -1214,12 +1218,6 @@ vendor/bin/init.qti.qcv.sh
 vendor/etc/init/init.qti.qcv.rc
 
 # QESDK
-vendor/bin/qesdk-manager
-vendor/etc/init/qesdk-manager.rc
-vendor/etc/init/qesdk-secmanager.rc
-vendor/etc/seccomp_policy/qesdk.policy
-vendor/etc/seccomp_policy/qesdksec.policy
-vendor/etc/vintf/manifest/qesdk-manager.xml
 vendor/lib64/libqesdoem_query_sys.so
 vendor/lib64/libqesdk2_0.so
 vendor/lib64/libqesdk_manager.so
@@ -1268,7 +1266,6 @@ vendor/lib64/libqmiextservices.so
 vendor/lib64/libqmiservices.so
 
 # QSAP
-vendor/etc/seccomp_policy/qsap_qapeservice.policy
 vendor/etc/seccomp_policy/qsap_voiceui.policy
 vendor/lib64/libSensorsInterface.so
 
@@ -1360,7 +1357,6 @@ product/framework/uimgbalibrary.jar
 product/framework/uimgbamanagerlibrary.jar
 product/framework/uimservicelibrary.jar
 product/lib64/vendor.qti.hardware.radio.internal.deviceinfo@1.0.so
-system_ext/app/QtiTelephonyService/QtiTelephonyService.apk
 system_ext/etc/permissions/qcrilhook.xml
 system_ext/etc/permissions/qti_libpermissions.xml
 system_ext/etc/permissions/qti_permissions.xml
@@ -1632,9 +1628,7 @@ vendor/lib64/vendor.qti.hardware.sensorscalibrate-V1-ndk.so
 
 # SLA
 vendor/bin/slad
-vendor/bin/hw/vendor.qti.sla.service@1.0-service
 vendor/etc/init/slad.rc
-vendor/etc/init/vendor.qti.sla.service@1.0-service.rc
 vendor/etc/sla/slad.conf
 vendor/lib64/vendor.qti.sla.service@1.0-impl.so
 vendor/lib64/vendor.qti.sla.service@1.0.so
@@ -1749,7 +1743,7 @@ odm/firmware/vpu33_4v.mbn
 odm/firmware/vpu33_4v_unsigned.mbn
 
 # Widevine DRM
-vendor/apex/com.google.android.widevine.nonupdatable.apex
+vendor/apex/com.google.android.widevine.lazy.apex
 vendor/etc/vintf/manifest/android.hardware.drm-service.xml
 vendor/lib64/liboemcrypto.so
 vendor/lib64/libtrustedapploader.so
@@ -1815,7 +1809,7 @@ system_ext/lib64/vendor.xiaomi.hardware.mediaeventgatherservice-V1-ndk.so:vendor
 # Manet-specific proprietary files
 
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are from Redmi K70 Pro (OS3.0.305.0.WNMCNXM)
+## are from Redmi K70 Pro (OS4.0.2.0.XNMCNXM)
 
 # ACDB
 odm/etc/acdbdata/Forte/Forte_acdb_cal.acdb:odm/etc/acdbdata/pineapple_mtp/Forte_acdb_cal.acdb

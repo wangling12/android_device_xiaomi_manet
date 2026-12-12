@@ -1,24 +1,24 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are from Redmi K70 Pro manet (OS3.0.305.0.WNMCNXM).
-abl.img;AB|662a4ba6f1199193fc07fd5d4044344b919e13ea
-aop.img;AB|77374b009db3cda8e2039cfebee4c6fee87817fc
-aop_config.img;AB|323b0c2c940aec1d87a6a212769350edf00d6ab3
-bluetooth.img;AB|1ddeac0579e38bedd47167cab2e8025065ef4c9e
-cpucp.img;AB|9e1c571fa04d65815cf6c328d23e53c00ca1f822
-devcfg.img;AB|9109ebb4b3a047697ec93592bb1d14f3f3d56707
-dsp.img;AB|ec037a50c5ebd14701b01939948de80df6df80c1
-featenabler.img;AB|84c02c85f1734427e14420a663f28b4f93b4a183
-hyp.img;AB|dc2ac6bd9947f8dc896a79123df0232f435d1dd4
-imagefv.img;AB|11bf3f226263eb146817fe23e3a0b72211d89773
-keymaster.img;AB|7be0489e26d7d9428f7b4bc3ac9ad45e09355225
-modem.img;AB|e1411f59516ffc25dbc9d12c97c685d0143b3ed0
-qupfw.img;AB|6604cc4a04c08ef6371f72c944b99666086accda
-shrm.img;AB|e121e21cea4855e6e2a7fee8f952cc80e9f909ef
-tz.img;AB|5adec31e3bc09b7c3459c8ad160d592bbcf990d9
-uefi.img;AB|cc1b85239e08f9f6712f1c3e5a101a6fdb50ef9e
-uefisecapp.img;AB|478c3b1b6e839e40afd5713e7ac13830edb0d39a
-xbl.img;AB|4dd5208d05d7ed443fbe32601cba2cf7ad5e9326
-xbl_config.img;AB|f1b34c968386f4d4c4f694691cb01efbf5f032b5
-xbl_ramdump.img;AB|a9c04f0a227ba5c85aad746aae8734addf917dfa
+## are from Redmi K70 Pro manet (OS4.0.2.0.XNMCNXM).
+abl.img;AB|141f7232d1c00f057fbcd6c1add8b1726cf10b90
+aop.img;AB|a1b443520b9a566d65ff92a84c25716abe3db0ee
+aop_config.img;AB|ecfc006a447ff45f458f04e1306732c269afed7a
+bluetooth.img;AB|7d1f02283db394ddca9ad6027383d4b34bf35c23
+cpucp.img;AB|e48e6f596ab856bf19c8c832f7f83c65e05e8429
+devcfg.img;AB|432753e31023f3664e24bd53d16f6a323dcbc8ab
+dsp.img;AB|d3ba30402d2918e268e2dbb3f24e5b115440c660
+featenabler.img;AB|a64fb41d3831a3e300dd2d4d15dda2008a1b579b
+hyp.img;AB|d32e528e14e0f0a1a66a572f81eb1ecc75eb9117
+imagefv.img;AB|412deec932310812c12619139fc77d046b0abb62
+keymaster.img;AB|bcdb4b6dc43a9f71bb326e70974e075842c361b9
+modem.img;AB|7fef04999bba1604fd4cc9cca40252343b397c58
+qupfw.img;AB|c04a11d9e69719fba7b4ba08b9dc5bd28a8ddf20
+shrm.img;AB|8427f179b3d5e58d264f56292d75f644a37175f6
+tz.img;AB|232d735eb24da007ea260bfde58a1688a6b71480
+uefi.img;AB|8b01f570fe306628f6165649ff04fe7a85a2d6c4
+uefisecapp.img;AB|43f7590dc9da04c2af29324ad646e30c3cfc76db
+xbl.img;AB|450b50000d1f64a07b9b5fef18a87402f355e352
+xbl_config.img;AB|577df5f24509d57132e8732337b2f9f92b8acc2e
+xbl_ramdump.img;AB|0ef1c3889fe7e6581a2c3b65f7d751caa856dcf4
 
 

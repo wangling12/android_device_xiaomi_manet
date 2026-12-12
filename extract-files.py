@@ -90,11 +90,6 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/liblx-osal-manet.so': blob_fixup()
         .fix_soname(),
     (
-        'system_ext/lib/vendor.qti.hardware.qccsyshal@1.2-halimpl.so',
-        'system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so',
-    ): blob_fixup()
-        .replace_needed('libprotobuf-cpp-full.so', 'libprotobuf-cpp-full-21.7.so'),
-    (
         'odm/etc/camera/enhance_motiontuning.xml',
         'odm/etc/camera/night_motiontuning.xml',
         'odm/etc/camera/motiontuning.xml'
