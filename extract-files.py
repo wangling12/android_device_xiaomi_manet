@@ -107,14 +107,17 @@ blob_fixups: blob_fixups_user_type = {
         'odm/lib64/libchifeature2.so',
     ): blob_fixup()
         .add_needed('libprocessgroup_shim.so'),
-    # The OTA CamX teardown double-frees this descriptor under Aperture.
-    # Keep the pointer clear but skip the second delete; the provider is
-    # short-lived and leaking this descriptor is safer than aborting.
+    # CamX teardown double-frees this descriptor under Aperture.  Match the
+    # surrounding instructions (ldr x0,[x21] / cbz / bl _ZdlPv / ldr w11 /
+    # str xzr,[x21]) instead of the BL bytes, which are PC-relative and move
+    # between blobs, and turn the delete into a NOP so the second free never
+    # happens; the descriptor is leaked, which is cheaper than aborting the
+    # camera provider on every lens switch.
     'odm/lib64/hw/camera.qcom.so': blob_fixup()
         .add_needed('libprocessgroup_shim.so')
         .binary_regex_replace(
-            b'\x30\x56\x30\x94',
-            b'\x1f\x20\x03\xd5',
+            rb'\xa0\x02\x40\xf9\x60\xff\xff\xb4[\x00-\xff]{4}\x6b\x12\x40\xb9',
+            b'\xa0\x02\x40\xf9\x60\xff\xff\xb4\x1f\x20\x03\xd5\x6b\x12\x40\xb9',
         ),
     # Avoid the vendor smooth-switch teardown race on the Lineage provider.
     # Keep multi-camera enabled: disabling it removes the ultrawide physical

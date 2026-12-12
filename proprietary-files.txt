@@ -105,6 +105,10 @@ odm/etc/audio/sku_pineapple/audio_effects.xml
 odm/etc/audio/sku_pineapple_qssi/audio_effects.xml
 odm/etc/audio/sku_pineapple_qssi/audio_policy_configuration.xml
 odm/etc/usecaseKvManager.xml
+# The framework reads the vendor policy config first; LOS 24 ships no
+# /system fallback, so without this file AudioPolicyManager ends up with no
+# output devices and every createTrack() fails with -19 (ENODEV).
+vendor/etc/audio_policy_configuration.xml
 vendor/etc/audio/sku_pineapple/adsp_sleep_monitor.conf
 vendor/etc/audio/sku_pineapple/audio_effects.conf
 vendor/etc/audio/sku_pineapple/audio_effects.xml
