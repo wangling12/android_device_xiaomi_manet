@@ -74,15 +74,6 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/qspa/qspa_system.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/qspa_system.rc \
     $(LOCAL_PATH)/configs/qspa/qspa_default.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/qspa/qspa_default.rc
 
-# AOSP 17 added Effect::TEXTURE_TICK = 21, which is what CLOCK_TICK and
-# TEXT_HANDLE_MOVE play. hardware/xiaomi/vibrator/effect looks the effect up as
-# /vendor/etc/vibrator/effect_<id>.bin and silently falls back to CLICK when the
-# file is missing, and Xiaomi never shipped a texture tick, so synthesise a low
-# amplitude one from the TICK waveform: 10 ms starting at sample 98, 2 ms
-# triangular fade, quarter gain.
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/prebuilt/vendor/etc/vibrator/effect_21.bin:$(TARGET_COPY_OUT_VENDOR)/etc/vibrator/effect_21.bin
-
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
