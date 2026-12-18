@@ -29,7 +29,7 @@ PRODUCT_ALLOWED_ANDROIDMK_FILES := \
 $(call inherit-product, vendor/xiaomi/manet/manet-vendor.mk)
 
 # Enable virtual AB with vendor ramdisk
-$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/vabc_features.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
 
 # Enable project quotas and casefolding for emulated storage without sdcardfs.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
@@ -70,8 +70,6 @@ AB_OTA_POSTINSTALL_CONFIG += \
 PRODUCT_PACKAGES += \
     checkpoint_gc \
     otapreopt_script
-
-PRODUCT_VIRTUAL_AB_COMPRESSION_METHOD := lz4
 
 # ANT+
 PRODUCT_PACKAGES += \
@@ -238,16 +236,14 @@ PRODUCT_COPY_FILES += \
 $(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH):libinit_xiaomi_8650)
 
 # Lineage Health
-# Charging control via the standard power_supply threshold attributes.
-# The toggle path is not usable here: /sys/class/qcom-battery/night_charging does
-# not exist on this device, and /sys/class/qcom-battery/charge_control_en goes
-# through the vendor charger protocol without a documented polarity.
-# charge_control_start_threshold / charge_control_end_threshold are standard
-# POWER_SUPPLY_PROP_CHARGE_CONTROL_* attributes exported by qti_battery_charger.
-$(call soong_config_set_bool,lineage_health,charging_control_supports_toggle,false)
-$(call soong_config_set_bool,lineage_health,charging_control_supports_limit,true)
-$(call soong_config_set,lineage_health,charging_control_limit_start_path,/sys/class/power_supply/battery/charge_control_start_threshold)
-$(call soong_config_set,lineage_health,charging_control_limit_stop_path,/sys/class/power_supply/battery/charge_control_end_threshold)
+# Charging control uses the toggle provider. The kernel's qti_battery_charger
+# exposes the Xiaomi charger firmware's native /sys/class/qcom-battery/input_suspend
+# attribute (XM_PROP_INPUT_SUSPEND over BC_XM_STATUS_GET/SET).
+# The limit provider is disabled on purpose: with LIMIT-only HAL LineageParts
+# still offers AUTO, and lineage-sdk then calls Limit's unimplemented 4-argument
+# onBatteryChanged(), crashing system_server.
+$(call soong_config_set_bool,lineage_health,charging_control_supports_toggle,true)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_limit,false)
 $(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
 
 PRODUCT_PACKAGES += \
