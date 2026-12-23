@@ -12,6 +12,7 @@ set_ctl() {
     return $_rc
 }
 set_ctl "TX DEC2 MUX" SWR_MIC
+set_ctl "IIR0 INP0 MUX" DEC2
 set_ctl "TX SMIC MUX2" SWR_MIC4
 set_ctl "TX_AIF1_CAP Mixer DEC2" 1
 set_ctl "ADC1 ChMap" SWRM_TX2_CH1

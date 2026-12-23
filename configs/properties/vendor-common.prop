@@ -95,7 +95,6 @@ ro.vendor.audio.videobox.switch=true
 ro.vendor.audio.voice.change.support=true
 ro.vendor.audio.voice.change.version=2
 ro.vendor.audio.voice.voip.holder.support=true
-ro.vendor.audio.triplemic.support=true
 ro.vendor.audio.usb.safe.volume.index.support=true
 ro.vendor.audio.zoom.support=true
 ro.vendor.audio.zoom.type=2
