@@ -4,6 +4,7 @@
 # routes in the stock mixer_paths cannot power up. libaudioroute is a stub here
 # (PAL never applies a path by itself), so an init service programs the capture
 # kcontrols once at boot; DAPM then powers them up when a stream starts.
+# Match the stock overlay gains: ADC1/ADC3 8, TX_DEC2 114, TX_DEC5 84.
 T=/vendor/bin/tinymix
 set_ctl() {
     _out=$($T -D 0 "$1" "$2" 2>&1); _rc=$?
@@ -18,7 +19,7 @@ set_ctl "ADC1 MUX" CH1_AMIC1
 set_ctl "TX0 MODE" ADC_LP
 set_ctl "ADC1_MIXER Switch" 1
 set_ctl "AMIC1_MIXER Switch" 1
-set_ctl "ADC1 Volume" 20
+set_ctl "ADC1 Volume" 8
 set_ctl "TX_DEC2 Volume" 114
 set_ctl "TX DEC5 MUX" SWR_MIC
 set_ctl "TX SMIC MUX5" SWR_MIC8
@@ -28,6 +29,6 @@ set_ctl "ADC3 MUX" CH3_AMIC5
 set_ctl "TX2 MODE" ADC_LP
 set_ctl "ADC3_MIXER Switch" 1
 set_ctl "AMIC5_MIXER Switch" 1
-set_ctl "ADC3 Volume" 20
-set_ctl "TX_DEC5 Volume" 114
+set_ctl "ADC3 Volume" 8
+set_ctl "TX_DEC5 Volume" 84
 exit 0
