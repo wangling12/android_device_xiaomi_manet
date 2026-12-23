@@ -81,6 +81,25 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    # Manet lacks both charger debug nodes. Their waits stall init for 30s + 2s.
+    'vendor/etc/init/hw/init.batterysecret.rc': blob_fixup()
+        .regex_replace(
+            r'(?m)^    wait /sys/class/qcom-battery/double85 30\n'
+            r'    wait /sys/class/qcom-battery/remove_temp_limit 2\n'
+            r'    chmod 0664 /sys/class/qcom-battery/double85\n'
+            r'    chmod 0664 /sys/class/qcom-battery/remove_temp_limit\n'
+            r'    write /dev/kmsg "<3>init\.batterysecret\.rc: the double85 and '
+            r'remove_temp_limit node now already exist"\n'
+            r'    write /sys/class/qcom-battery/double85 \$\{persist\.sys\.charger\.double85\}\n'
+            r'    write /sys/class/qcom-battery/remove_temp_limit \$\{persist\.sys\.charger\.remove_temp_limit\}\n',
+            '',
+        )
+        .regex_replace(
+            r'(?m)^on property:persist\.sys\.charger\.(double85|remove_temp_limit)=([01])\n'
+            r'    write /dev/kmsg "<3>init\.batterysecret\.rc: persist\.sys\.charger\.\1 changed: \2"\n'
+            r'    write /sys/class/qcom-battery/\1 \2\n\n',
+            '',
+        ),
     # libar-pal must keep DT_NEEDED libaudioroute.so: the image ships our stub
     # under that exact name (device.mk A16_AUDIO_LIBS) and nothing ships a
     # suffixed variant, so renaming it makes audio.primary.pineapple.so fail

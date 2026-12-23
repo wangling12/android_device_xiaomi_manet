@@ -12,6 +12,8 @@ TARGET_OPT_IN_OSS_KERNEL := true
 # Inherit from sm8650-common
 include device/xiaomi/sm8650-common/BoardConfigCommon.mk
 
+BOARD_VENDOR_KERNEL_MODULES_LOAD += mi_thermal_interface.ko
+
 # Manet uses the partition geometry from its stock firmware, which differs
 # from the generic LOS24 pineapple common profile.
 BOARD_DTBOIMG_PARTITION_SIZE := 20971520
