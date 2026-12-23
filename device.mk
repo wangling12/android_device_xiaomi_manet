@@ -116,6 +116,11 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     vendor/xiaomi/manet/proprietary/vendor/lib64/libtinyxml2.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libtinyxml2.so
 
+# The QCC.apk manifest for XTRA requires an explicit false value.
+# PackageManager skips the package if the property is unset.
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    persist.vendor.sys.location.xtra.native_download=false
+
 # QCC syshal (vendor.xiaomi blob, A16) links against the unversioned
 # libprotobuf-cpp-full.so, but Android 17 ships protobuf as
 # libprotobuf-cpp-full-6.33.5.so and the soname-only name is gone.

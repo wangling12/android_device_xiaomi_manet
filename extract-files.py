@@ -100,6 +100,14 @@ blob_fixups: blob_fixups_user_type = {
             r'    write /sys/class/qcom-battery/\1 \2\n\n',
             '',
         ),
+    # QCC waits for session 101's directory before registering services.
+    'vendor/etc/init/init.qccvendor.rc': blob_fixup()
+        .regex_replace(
+            r'(?m)^(    mkdir /data/vendor/qcc 0770 system system\n)'
+            r'(?=    mkdir /data/vendor/qcc/shared 0770 system system$)',
+            r'\1    mkdir /data/vendor/qcc/down 0770 system system\n'
+            r'    mkdir /data/vendor/qcc/down/101 0770 system system\n',
+        ),
     # libar-pal must keep DT_NEEDED libaudioroute.so: the image ships our stub
     # under that exact name (device.mk A16_AUDIO_LIBS) and nothing ships a
     # suffixed variant, so renaming it makes audio.primary.pineapple.so fail
