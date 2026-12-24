@@ -4,7 +4,11 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+from struct import pack
+from xml.etree import ElementTree
+
 import extract_utils.tools
+from extract_utils.elf_parser import ELFFile, EM
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
@@ -31,6 +35,75 @@ namespace_imports = [
     'vendor/qcom/opensource/commonsys-intf/display',
     'vendor/qcom/opensource/dataservices',
 ]
+
+# Old OS4 callers allocate 0x108 bytes. The ComponentStore shipped by LOS
+# requires 0x120 bytes, with RefBase at +0x110.
+# Match the allocation PC, operator new call and two following instructions.
+C2_STORE_SITES = {
+    'vendor.dolby.media.c2@1.0-service': (0x1120, 0x94000253, 0x910003e8, 0xaa0003f3),
+    'vendor.qti.media.c2@1.0-service': (0x29c8, 0x94000203, 0xaa0003f5, 0xf9400296),
+    'vendor.qti.media.c2audio@1.0-service': (0x60b4, 0x94000454, 0xaa0003f4, 0xf94002b6),
+}
+
+
+def blob_fixup_c2_store(ctx, file, file_path, **kwargs):
+    pc, *tail = C2_STORE_SITES[file.basename]
+    old = pack('<4I', 0x52802100, *tail)  # mov w0, #0x108
+    new = pack('<4I', 0x52802400, *tail)  # mov w0, #0x120
+    with open(file_path, 'r+b') as f:
+        data = f.read()
+        if not data.startswith(b'\x7fELF\x02\x01'):
+            raise ValueError(f'{file.basename}: expected little-endian ELF64')
+        elf = ELFFile(f)
+        if elf.machine != EM.AARCH64:
+            raise ValueError(f'{file.basename}: expected AArch64')
+        offset, _ = elf.address_to_offset(pc, len(old))
+        if (offset is None or not data.startswith((old, new), offset)
+                or data.count(old) + data.count(new) != 1):
+            raise ValueError(f'{file.basename}: unknown or ambiguous allocation at {pc:#x}')
+        if data.startswith(old, offset):
+            f.seek(offset)
+            f.write(new[:4])
+
+
+def media_codecs_fixup():
+    return blob_fixup().regex_replace(
+        '.*media_codecs_(google_audio|google_c2|google_telephony|google_video|vendor_audio).*\\n',
+        '',
+    )
+
+
+def blob_fixup_dolby_include(ctx, file, file_path, **kwargs):
+    anchor = 'media_codecs_c2_audio.xml'
+    dolby = 'media_codecs_dolby_audio.xml'
+    with open(file_path, 'rb') as f:
+        data = f.read()
+    root = ElementTree.fromstring(data)
+    includes = [node.get('href') for node in root.findall('Include')]
+    if root.tag != 'MediaCodecs':
+        raise ValueError(f'{file.basename}: expected MediaCodecs root')
+    if includes.count(dolby) > 1:
+        raise ValueError(f'{file.basename}: duplicate Dolby Include')
+    if dolby in includes:
+        return
+    if includes.count(anchor) != 1:
+        raise ValueError(f'{file.basename}: expected one active {anchor} Include')
+
+    # Preserve stock formatting and skip matching lines in comments or nested elements.
+    anchor_line = f'    <Include href="{anchor}" />\n'.encode()
+    dolby_line = f'    <Include href="{dolby}" />\n'.encode()
+    offset = 0
+    for line in data.splitlines(keepends=True):
+        offset += len(line)
+        if line != anchor_line:
+            continue
+        updated = data[:offset] + dolby_line + data[offset:]
+        if ElementTree.fromstring(updated).find(f'Include[@href="{dolby}"]') is not None:
+            with open(file_path, 'wb') as f:
+                f.write(updated)
+            return
+    raise ValueError(f'{file.basename}: unsupported {anchor} Include format')
+
 
 def blob_fixup_gralloc_029(ctx, file, file_path, *args, **kwargs):
     with open(file_path, 'rb') as f:
@@ -194,17 +267,17 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/bin/hw/vendor.dolby.media.c2@1.0-service',
         'vendor/bin/hw/vendor.qti.media.c2audio@1.0-service',
     ): blob_fixup()
+        .call(blob_fixup_c2_store, need_tmp_dir=False)
         .add_needed('libshim.so'),
     (
         'vendor/etc/media_codecs.xml',
         'vendor/etc/media_codecs_pineapple.xml',
+    ): media_codecs_fixup()
+        .call(blob_fixup_dolby_include, need_tmp_dir=False),
+    (
         'vendor/etc/media_codecs_pineapple_vendor.xml',
         'vendor/etc/media_codecs_pineapple_vendor_without_dvenc.xml',
-    ): blob_fixup()
-        .regex_replace(
-            '.*media_codecs_(google_audio|google_c2|google_telephony|google_video|vendor_audio).*\\n',
-            '',
-        ),
+    ): media_codecs_fixup(),
     'vendor/lib64/vendor.libdpmframework.so': blob_fixup()
         .add_needed('libhidlbase_shim.so')
         .add_needed('libbinder_shim.so'),
