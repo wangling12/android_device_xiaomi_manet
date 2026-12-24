@@ -1665,6 +1665,10 @@ vendor/bin/thermal-engine-v2
 vendor/etc/init/hw/init.mi_thermald.rc
 vendor/etc/init/init_thermal-engine-v2.rc
 
+# Manet thermal profile tables
+vendor/etc/thermal-map.conf
+vendor/etc/thermald-devices.conf
+
 # Time services
 vendor/app/TimeService/TimeService.apk
 vendor/bin/time_daemon
