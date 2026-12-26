@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+from hashlib import sha256
 from struct import pack
 from xml.etree import ElementTree
 
@@ -105,6 +106,37 @@ def blob_fixup_dolby_include(ctx, file, file_path, **kwargs):
     raise ValueError(f'{file.basename}: unsupported {anchor} Include format')
 
 
+def blob_fixup_spatializer(ctx, file, file_path, **kwargs):
+    from pathlib import Path
+
+    # Pin OS4's active policy so byte edits cannot hit comments or another module.
+    patched = 'ffd653ac1ad9a61753ffe654fcf8332781deecbe52c03b518f21e2668f762f28'
+    path = Path(file_path)
+    data = path.read_bytes()
+    digest = sha256(data).hexdigest()
+    if digest == patched:
+        return
+    if digest != 'd3f67c44c4411eca015abb8da33e8bc494d7236ad7a07ce138c822948e101302':
+        raise ValueError(f'{file.basename}: unexpected or partially patched pineapple policy')
+
+    # Copy only the QSSI spatial port and append to supported primary routes.
+    anchor = b'                <mixPort name="hifi_playback" role="source" />\n'
+    port = b"""                <mixPort name="spatial output" role="source" flags="AUDIO_OUTPUT_FLAG_SPATIALIZER">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                             samplingRates="48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+                </mixPort>
+"""
+    data = data.replace(anchor, anchor + port, 1)
+    for sink in ('Speaker', 'Wired Headset', 'Wired Headphones', 'USB Headset Out',
+                 'BT A2DP Out', 'BT A2DP Headphones'):
+        start = data.index(f'<route type="mix" sink="{sink}"'.encode())
+        end = data.index(b'"/>', start)
+        data = data[:end] + b',spatial output' + data[end:]
+    if sha256(data).hexdigest() != patched:
+        raise ValueError(f'{file.basename}: unexpected spatializer fixup result')
+    path.write_bytes(data)
+
+
 def blob_fixup_gralloc_029(ctx, file, file_path, *args, **kwargs):
     with open(file_path, 'rb') as f:
         data = bytearray(f.read())
@@ -154,6 +186,8 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    'vendor/etc/audio/sku_pineapple/audio_policy_configuration.xml': blob_fixup()
+        .call(blob_fixup_spatializer, need_tmp_dir=False),
     # Manet lacks both charger debug nodes. Their waits stall init for 30s + 2s.
     'vendor/etc/init/hw/init.batterysecret.rc': blob_fixup()
         .regex_replace(
