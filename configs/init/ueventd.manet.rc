@@ -1,3 +1,6 @@
 # The Goodix fingerprint HAL runs as system and needs access when this node is
 # created after boot by the manet fingerprint driver.
 /dev/goodix_fp 0660 system system
+
+# Lineage high touch polling rate
+/sys/devices/platform/goodix_ts.0    high_touch_polling    0660    root    system
