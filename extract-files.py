@@ -181,6 +181,12 @@ blob_fixups: blob_fixups_user_type = {
             r'\1    mkdir /data/vendor/qcc/down 0770 system system\n'
             r'    mkdir /data/vendor/qcc/down/101 0770 system system\n',
         ),
+    # Manet lacks the Metis module targeted by perf2's writepid.
+    'vendor/etc/init/vendor.qti.hardware.perf2-hal-service.rc': blob_fixup()
+        .regex_replace(
+            r'(?m)^    writepid /sys/module/metis/parameters/common_persist_vip_task\n',
+            '',
+        ),
     # libar-pal must keep DT_NEEDED libaudioroute.so: the image ships our stub
     # under that exact name (device.mk A16_AUDIO_LIBS) and nothing ships a
     # suffixed variant, so renaming it makes audio.primary.pineapple.so fail
