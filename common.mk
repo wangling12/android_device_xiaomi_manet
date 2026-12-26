@@ -271,6 +271,11 @@ PRODUCT_COPY_FILES += \
 
 # Overlays
 PRODUCT_ENFORCE_RRO_TARGETS := *
+
+# Settings and ColorDisplayService use the same vendor SDR intent IDs.
+# The SurfaceFlinger path needs no extra write from XiaomiParts.
+# Keep it disabled to avoid a second controller and boot-time HDR/touch overrides.
+# Check configuration with device/xiaomi/manet/tools/check_color_modes.py.
 PRODUCT_PACKAGES += \
     CarrierConfigXiaomi \
     FrameworksResXiaomi \
@@ -280,14 +285,6 @@ PRODUCT_PACKAGES += \
     WifiResCommon \
     WifiResTarget \
     WifiResTarget_spf
-
-# Parts
-# XiaomiParts drives the colour-mode and refresh-rate pages through the
-# displayfeature and touchfeature AIDL HALs. Both interfaces and the
-# SettingsLib dependencies are in the tree, but the pages have not been
-# exercised on the device yet, so keep the package out of the build.
-#PRODUCT_PACKAGES += \
-#    XiaomiParts
 
 # Partitions
 PRODUCT_BUILD_SUPER_PARTITION := true
