@@ -183,7 +183,8 @@ odm/etc/vintf/manifest/vendor.qti.camera.postproc-impl.xml
 odm/etc/vintf/manifest/vendor.qti.camera.provider.xml
 odm/etc/vintf/manifest/vendor.xiaomi.camera.aon-impl.xml
 odm/etc/vintf/manifest/vendor.xiaomi.hardware.aidlbgservice-service.xml
-vendor/framework/androidx.camera.extensions.impl.jar
+vendor/etc/permissions/camera_extensions.xml
+vendor/framework/androidx.camera.extensions.impl.jar;EXTRACT_ONLY
 
 # Camera Firmware
 odm/firmware/CAMERA_ICP_170.elf

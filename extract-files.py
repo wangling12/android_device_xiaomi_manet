@@ -9,6 +9,8 @@ from struct import pack
 from xml.etree import ElementTree
 
 import extract_utils.tools
+from extract_utils.bp_builder import FileBpBuilder
+from extract_utils.bp_encoder import BpJSONEncoder
 from extract_utils.elf_parser import ELFFile, EM
 from extract_utils.fixups_blob import (
     blob_fixup,
@@ -25,6 +27,7 @@ from extract_utils.main import (
     ExtractUtils,
     ExtractUtilsModule,
 )
+from extract_utils.makefiles import write_packages_inclusion
 
 namespace_imports = [
     'device/xiaomi/manet',
@@ -358,6 +361,33 @@ blob_fixups: blob_fixups_user_type = {
         .call(blob_fixup_gralloc_029),
 }
 
+
+def write_camera_extensions(ctx, packages):
+    # Prefer the stock implementation over the global AOSP sample. Unlike
+    # dex_import, java_import supplies the paths required by optional_uses_libs.
+    jar = blobs.file_list.all_files.get_file(
+        'vendor/framework/androidx.camera.extensions.impl.jar'
+    )
+    (
+        FileBpBuilder(
+            jar, 0, packages.vendor_prop_rel_sub_path, BpJSONEncoder(legacy=ctx.legacy)
+        )
+        .set_rule_name('java_import')
+        .name(jar.root)
+        .set_owner(packages.vendor)
+        .owner()
+        .prefer()
+        .jars()
+        .set('sdk_version', 'current')
+        .set('installable', True)
+        # Soong's D8 wrapper skips embedded DEX and merges it back unchanged.
+        .set('compile_dex', True)
+        .specific()
+        .write(ctx.bp_out)
+    )
+    write_packages_inclusion([jar.root], ctx.product_mk_out)
+
+
 module = ExtractUtilsModule(
     'manet',
     'xiaomi',
@@ -366,7 +396,12 @@ module = ExtractUtilsModule(
     namespace_imports=namespace_imports,
     check_elf=True,
     add_firmware_proprietary_file=True,
+    skip_main_proprietary_file=True,
 )
+blobs = module.add_proprietary_file(
+    'proprietary-files.txt', pre_makefile_generation_fn=write_camera_extensions
+)
+
 
 def _apply_libagm_patch():
     """Re-apply the libagm.so capture fix after the blobs are extracted.
