@@ -82,7 +82,7 @@ vendor/lib64/libmis6.so
 vendor/lib64/libmisight.so
 vendor/lib64/libmisfpsop.so
 vendor/lib64/libmisops.so
-vendor/lib64/libmisoundfx_ext.so
+vendor/lib64/libmisoundfx_ext.so;SYMLINK=vendor/lib64/soundfx/libmisoundfx.so
 vendor/lib64/libmisoundsa.so
 vendor/lib64/libmisoundsa_fx.so
 vendor/lib64/libmispowerop.so
@@ -140,6 +140,11 @@ vendor/lib64/soundfx/libldnhncr.so
 vendor/lib64/soundfx/libmisoundfx_n2.so
 vendor/lib64/soundfx/libquasar.so
 vendor/lib64/soundfx/libreverbwrapper.so
+vendor/lib64/soundfx/libshoebox.so
+vendor/lib64/soundfx/libspatializer.so
+vendor/lib64/soundfx/libspatializer_fx.so
+vendor/lib64/soundfx/libswspatializer.so
+vendor/lib64/soundfx/libswvqe.so
 vendor/lib64/soundfx/libvisualizer.so
 
 # Batterysecret
@@ -968,13 +973,18 @@ vendor/lib64/libdolbyencoderprocessor.so
 vendor/lib64/libdolbyottcameracontrol.so
 
 # Dolby Audio (DMS)
+odm/etc/dolby/dax-default-spatializer.xml
+odm/etc/dolby/dax-default.xml
 vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service
+vendor/etc/dolby/dax-default-spatializer.xml
+vendor/etc/dolby/dax-default.xml
 vendor/etc/init/vendor.dolby.hardware.dms@2.0-service.rc
 vendor/etc/vintf/manifest/vendor.dolby.hardware.dms.xml
 vendor/lib64/libdapparamstorage.so
 vendor/lib64/libdlbdsservice.so
 vendor/lib64/libdlbpreg.so
 vendor/lib64/libspatializerparamstorage.so
+vendor/lib64/libswspatializer_ext.so
 vendor/lib64/soundfx/libdlbvol.so
 vendor/lib64/soundfx/libhwdap.so
 vendor/lib64/soundfx/libswgamedap.so
