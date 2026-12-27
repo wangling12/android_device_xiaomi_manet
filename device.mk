@@ -84,6 +84,10 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
 
 # Overlays
+# Compile the enrollment layout with Settings to resolve its private resources.
+PRODUCT_PACKAGE_OVERLAYS += device/xiaomi/manet/overlay/miface
+PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += device/xiaomi/manet/overlay/miface
+
 PRODUCT_PACKAGES += \
     ApertureResManet \
     FrameworksResManet \

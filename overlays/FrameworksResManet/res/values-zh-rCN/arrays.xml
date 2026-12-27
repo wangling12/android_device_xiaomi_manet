@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="face_acquired_vendor">
+        <item>@null</item>
+        <item>@null</item>
+        <item>@null</item>
+        <item>@null</item>
+        <item>人脸不完整，请正对屏幕</item>
+        <item>未检测到人脸</item>
+        <item>请靠近屏幕</item>
+        <item>请距离屏幕25至40厘米</item>
+        <item>人脸偏左，请向右移动</item>
+        <item>人脸偏上，请向下移动</item>
+        <item>人脸偏右，请向左移动</item>
+        <item>人脸偏下，请向上移动</item>
+    </string-array>
+</resources>

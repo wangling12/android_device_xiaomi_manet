@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MiFace uses raw vendor codes as indices. Keep codes 0 through 3 null to skip blank authentication help. -->
+    <string-array name="face_acquired_vendor">
+        <item>@null</item>
+        <item>@null</item>
+        <item>@null</item>
+        <item>@null</item>
+        <item>Face incomplete. Look straight at the screen</item>
+        <item>No face detected</item>
+        <item>Move closer to the screen</item>
+        <item>Keep your face 25 to 40 cm from the screen</item>
+        <item>Move right</item>
+        <item>Move down</item>
+        <item>Move left</item>
+        <item>Move up</item>
+    </string-array>
+</resources>

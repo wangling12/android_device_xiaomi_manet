@@ -7,4 +7,29 @@
 runtime_resource_overlay {
     name: "FrameworksResManet",
     device_specific: true,
+    resource_zips: [":manet_face_acquired_locales"],
+}
+
+// A localized empty framework array wins over a default-only RRO entry.
+// Mirror its qualifiers except for the two configurations already in res/.
+genrule {
+    name: "manet_face_acquired_locales",
+    tools: [
+        "aapt2",
+        "soong_zip",
+    ],
+    srcs: ["res/values/arrays.xml"],
+    device_common_srcs: [":framework-res{.export-package.apk}"],
+    out: ["face_acquired_locales.zip"],
+    cmd: "set -eo pipefail; " +
+        "dir=$(genDir)/locales; " +
+        "$(location aapt2) dump resources $(location :framework-res{.export-package.apk}) | " +
+        "awk '$$1 == \"resource\" { face = ($$3 == \"array/face_acquired_vendor\") } " +
+        "face && $$2 == \"(array)\" && $$3 == \"size=0\" && $$1 != \"()\" && $$1 != \"(zh-rCN)\" " +
+        "{ print substr($$1, 2, length($$1)-2); found = 1 } END { if (!found) exit 1 }' | " +
+        "while read -r locale; do " +
+        "mkdir -p $$dir/values-$$locale; " +
+        "cp $(location res/values/arrays.xml) $$dir/values-$$locale/arrays.xml; " +
+        "done; " +
+        "$(location soong_zip) -o $(out) -C $$dir -D $$dir",
 }
