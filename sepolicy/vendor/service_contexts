@@ -1,3 +1,4 @@
 vendor.xiaomi.hardware.camera.synthetic.IVirtualCameraRegistrar/default u:object_r:vendor_xiaomi_virtual_camera_service:s0
 vendor.xiaomi.hardware.soterservice.ISoter/default u:object_r:vendor_hal_soteraidl_service:s0
 vendor.xiaomi.hardware.mediaeventgatherservice.IMediaGather/default u:object_r:hal_audio_default_service:s0
+vendor.xiaomi.hardware.seccam.IMiSecCam/default    u:object_r:vendor_miface_seccam_service:s0

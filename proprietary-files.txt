@@ -613,6 +613,12 @@ vendor/lib64/vendor.qti.hardware.embmsslaidl-V1-ndk.so
 # ESE powermanager
 vendor/lib64/vendor.qti.esepowermanager@1.0.so
 
+# Face unlock
+odm/bin/hw/mifaced
+odm/etc/vintf/manifest/miface.xml
+odm/lib64/libmiface.so
+vendor/lib64/libcamera2ndk_vendor.so:vendor/lib64/libcamera2ndk_miface.so;FIX_SONAME
+
 # Fingerprint
 vendor/etc/permissions/qti_fingerprint_interface.xml
 vendor/lib64/vendor.xiaomi.hardware.fx.tunnel-V1-ndk.so

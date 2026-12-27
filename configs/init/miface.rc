@@ -1,0 +1,7 @@
+# FaceService queries sensor properties before boot completion.
+service vendor.miface /odm/bin/hw/mifaced
+    class hal
+    user system
+    group system
+    interface aidl android.hardware.biometrics.face.IFace/default
+    interface aidl vendor.xiaomi.hardware.seccam.IMiSecCam/default

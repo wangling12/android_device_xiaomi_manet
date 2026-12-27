@@ -189,6 +189,12 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    # MiFace supplies native_handle_t outputs to the OS4 camera NDK.
+    (
+        'odm/bin/hw/mifaced',
+        'odm/lib64/libmiface.so',
+    ): blob_fixup()
+        .replace_needed('libcamera2ndk_vendor.so', 'libcamera2ndk_miface.so'),
     'vendor/etc/audio/sku_pineapple/audio_policy_configuration.xml': blob_fixup()
         .call(blob_fixup_spatializer, need_tmp_dir=False),
     # Manet lacks both charger debug nodes. Their waits stall init for 30s + 2s.

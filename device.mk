@@ -28,6 +28,11 @@ $(call inherit-product, device/xiaomi/manet/common.mk)
 # AudioPolicyManager ends up with no output devices at all.
 PRODUCT_COPY_FILES += vendor/xiaomi/sm8650-common/proprietary/vendor/lib64/hw/gyro_fusion_interface.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/gyro_fusion_interface.so
 
+# Face unlock
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/init/miface.rc:$(TARGET_COPY_OUT_ODM)/etc/init/miface.rc \
+    frameworks/native/data/etc/android.hardware.biometrics.face.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.biometrics.face.xml
+
 # Fingerprint
 # The Goodix HAL uses Xiaomi's extended v2 fingerprint_device_t ABI.
 $(call soong_config_set,XIAOMI_BIOMETRICS_FINGERPRINT,IMPL_VER,V2)

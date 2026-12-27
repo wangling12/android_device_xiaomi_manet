@@ -1,0 +1,2 @@
+persist.vendor.security.securecamera    u:object_r:vendor_miface_camera_prop:s0 exact string
+persist.vendor.mifaced.fastlaunch       u:object_r:vendor_miface_fastlaunch_prop:s0 exact string
