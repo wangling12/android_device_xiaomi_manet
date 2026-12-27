@@ -1649,6 +1649,7 @@ vendor/lib64/vendor.qti.sla.service@1.0-impl.so
 vendor/lib64/vendor.qti.sla.service@1.0.so
 
 # Soter
+product/app/SoterService/SoterService.apk
 vendor/bin/vendor.qti.hardware.soter-provision
 vendor/bin/hw/vendor.qti.hardware.soter-service
 vendor/etc/init/vendor.qti.hardware.soter-service.rc

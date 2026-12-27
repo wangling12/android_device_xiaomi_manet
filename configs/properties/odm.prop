@@ -51,6 +51,11 @@ persist.vendor.sys.fp.udfps.location.X_Y=720,2880
 persist.vendor.sys.fp.udfps.size.width_height=260,260
 persist.vendor.fingerprint.type=udfps_optical
 persist.vendor.fingerprint.sensor_location=720|2880|130
+
+# SoterService uses the stock FOD bounding box.
+persist.vendor.sys.fp.fod.location.X_Y=596,2758
+persist.vendor.sys.fp.fod.size.width_height=248,248
+
 # Xiaomi's KeyMint/Soter attestation code reads these product identities.
 # They are present in the stock odm build.prop and must be stable across builds.
 ro.product.model_for_attestation=23117RK66C
