@@ -22,6 +22,9 @@ PRODUCT_MODEL := 23117RK66C
 PRODUCT_MANUFACTURER := Xiaomi
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
+    DeviceProduct=manet \
+    SystemName=manet \
+    BuildKeys= \
     BuildFingerprint=Redmi/manet/manet:17/CP2A.260605.016/17OS4.0.261203.114106574.QCPECN.S:user/release-keys
 
 # GMS
